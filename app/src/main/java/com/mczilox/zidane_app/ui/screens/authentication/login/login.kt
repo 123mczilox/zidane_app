@@ -1,5 +1,6 @@
 package com.mczilox.zidane_app.ui.screens.authentication.login
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -131,6 +132,17 @@ fun loginScreen(){
             modifier = Modifier.fillMaxWidth(),
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+        )
+        Text(
+            text = "Forgot Password?",
+            color = secondaryColor,
+            fontSize = 14.sp,
+            modifier = Modifier
+                .align(Alignment.End)
+                .padding(top = 8.dp)
+                .clickable {
+                    // TODO: Navigate to Forgot Password Screen
+                }
         )
     }
 }
