@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.mczilox.zidane_app.ui.screens.authentication.forgotpassword.ForgotPasswordScreen
 import com.mczilox.zidane_app.ui.screens.authentication.login.loginScreen
 import com.mczilox.zidane_app.ui.screens.authentication.signup.signup
+import com.mczilox.zidane_app.ui.screens.onboarding.OnboardingScreen
 import com.mczilox.zidane_app.ui.theme.Zidane_appTheme
 
 class MainActivity : ComponentActivity() {
@@ -25,7 +26,8 @@ class MainActivity : ComponentActivity() {
             Zidane_appTheme {
 //                loginScreen()
 //                signup()
-                ForgotPasswordScreen()
+//                ForgotPasswordScreen()
+                OnboardingScreen()
             }
         }
     }
@@ -43,6 +45,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     Zidane_appTheme {
-        signup()
+
     }
 }
