@@ -3,6 +3,7 @@ package com.mczilox.zidane_app.ui.screens.authentication.login
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,13 +42,18 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 import com.mczilox.zidane_app.ui.theme.auxillaryColor
 import com.mczilox.zidane_app.ui.theme.primaryColor
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.text.input.KeyboardType
 import com.mczilox.zidane_app.ui.theme.greenColor
 import com.mczilox.zidane_app.ui.theme.secondaryColor
 
+import androidx.navigation.NavHostController
+import com.mczilox.zidane_app.ui.navigation.ROUTES
+
 @Composable
-fun loginScreen(){
+fun LoginScreen(navController: NavHostController, modifier: Modifier = Modifier){
     var emailInput by remember { mutableStateOf(TextFieldValue("")) }
     var passwordInput by remember { mutableStateOf(TextFieldValue("")) }
 
@@ -133,6 +139,8 @@ fun loginScreen(){
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
         )
+        Spacer(modifier = Modifier.height(10.dp))
+
         Text(
             text = "Forgot Password?",
             color = secondaryColor,
@@ -141,9 +149,36 @@ fun loginScreen(){
                 .align(Alignment.End)
                 .padding(top = 8.dp)
                 .clickable {
-                    // TODO: Navigate to Forgot Password Screen
+                    navController.navigate(ROUTES.ForgotPassword.name)
                 }
         )
+        Spacer(modifier = Modifier.height(16.dp))
+
+        OutlinedButton(onClick = {
+            navController.navigate(ROUTES.Onboarding.name) // Fixed logic: navigate to home or similar
+        }) {
+            Text(text = "Login")
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Don't have an account? ",
+                color = primaryColor
+            )
+
+            Text(
+               
+                text = "Register",
+                color = greenColor,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.clickable {
+                    navController.navigate(ROUTES.Register.name)
+                }
+            )
+        }
     }
 }
 

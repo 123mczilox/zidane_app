@@ -40,13 +40,16 @@ import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.mczilox.zidane_app.R
+import com.mczilox.zidane_app.ui.navigation.ROUTES
 import com.mczilox.zidane_app.ui.theme.auxillaryColor
 import com.mczilox.zidane_app.ui.theme.greenColor
 import com.mczilox.zidane_app.ui.theme.primaryColor
 import com.mczilox.zidane_app.ui.theme.secondaryColor
 
+import androidx.navigation.NavHostController
+
 @Composable
-fun signup() {
+fun RegisterScreen(navController: NavHostController, modifier: Modifier = Modifier) {
     var nameInput by remember { mutableStateOf(TextFieldValue("")) }
     var emailInput by remember { mutableStateOf(TextFieldValue("")) }
     var passwordInput by remember { mutableStateOf(TextFieldValue("")) }
@@ -205,7 +208,10 @@ Spacer(modifier = Modifier.height(12.dp),)
         )
         Spacer(modifier = Modifier.height(12.dp),)
 
-        OutlinedButton(onClick = {}) {
+        OutlinedButton(onClick = {
+            navController.navigate(ROUTES.Login.name)
+
+        }) {
             Text(
                 text = "sign in",
                 style = TextStyle(
@@ -217,30 +223,6 @@ Spacer(modifier = Modifier.height(12.dp),)
 
         }
         Spacer(modifier = Modifier.height(12.dp),)
-
-
-        Row(
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "Don't have an account? ",
-                color = primaryColor
-            )
-
-            Text(
-                text = "Register",
-                color = greenColor,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.clickable {
-                    // TODO: Navigate to SignUp Screen
-                }
-            )
-            Spacer(modifier = Modifier.height(12.dp),)
-        }
-
-
-
 
 
     }
